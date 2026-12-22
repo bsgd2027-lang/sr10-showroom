@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家庭安全屋 · 数字展厅 V2.5</title>
+  <link rel="stylesheet" href="style.css?v=revision22">
+  
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▱</span><span>家庭安全屋<span class="brand-sub">数字展厅 / CONCEPT SHOWROOM</span></span></a><div class="extra"><select id="style" aria-label="主体模型"><option value="warm">暖金主体</option><option value="original">原版银白</option></select><button id="tour">私宅漫游</button></div><div class="edition">概念探索 <span>V2.5</span></div></header>
+  <main>
+    <aside class="story">
+      <div><p class="eyebrow">A SPACE WITHIN HOME</p><h1>为家的安心，<br>留一处空间。</h1><p class="intro">从独立箱体到紧凑内装，探索家庭安全屋的空间构想。</p></div>
+      <div class="mode-info" aria-live="polite"><span class="section-label" id="mode-label">整体外观</span><h2 id="mode-title">简洁外壳，完整空间</h2><p id="mode-copy">银白板面、规则分缝和独立边框构成整体外观。顶部设备区与主体分开呈现。</p><div class="tags" id="tags"><span>板式外观</span><span>顶部设备区</span><span>独立箱体</span></div></div>
+      <div class="view-switch" role="group" aria-label="选择展示模式"><button id="exterior" class="active" aria-pressed="true">整体外观</button><button id="interior" aria-pressed="false">查看内部</button><button id="scenario" aria-pressed="false">应用场景</button></div>
+      <div id="scenario-actions" hidden><div class="scenario-key"><span></span>金色轮廓 · 地下室安全屋</div><button id="screen" disabled>打开隐形门</button><button id="focus-room">近看安全屋</button><button id="overview">返回住宅全景</button><button id="enter-room">查看安全屋内部</button><button id="detail-power">供电连接</button><details class="space-details"><summary>空间细节</summary><div><button id="detail-stairs">查看楼梯</button><button id="detail-dining">茶餐区</button><button id="detail-wall">客厅电视墙</button></div></details></div>
+      <div class="model-actions"><button id="door-toggle" disabled aria-pressed="false">开门演示</button><button id="connections" disabled aria-pressed="false">连接剖视</button><button id="air-demo" disabled aria-pressed="false">开启换气演示</button><button id="power-demo" disabled aria-pressed="false" title="演示市政断电后 UPS 接管供电（示意）">市电中断演示</button></div>
+      <div class="system-status" aria-live="polite"><strong id="power-status" data-state="mains">市电正常 · 安全屋供电正常</strong><small>演示顺序：住宅断电 → UPS供电与照明开启 → 2秒后新风启动。也可单独开启换气。流向为示意。</small></div><p id="connection-note" hidden>连接与孔位为演示示意。侧柜按 UPS 供电演示口径处理；两台罐体功能待确认。</p>
+      <div class="concept-note"><span class="note-icon">i</span><p>本展厅为概念展示。比例、材质及配置仅作示意，实际产品信息待确认。</p></div>
+    </aside>
+    <section class="viewer" aria-label="安全屋交互式三维模型">
+      <div id="canvas-host"></div>
+      <div class="viewer-top"><span class="view-badge" id="view-badge">独立展台 · 整体视角</span><label class="quality-control">画质 <select id="render-quality" aria-label="画质，切换后重新加载"><option value="lite">轻量</option><option value="full">清晰</option></select></label><span class="model-state" id="model-state">正在准备模型</span></div>
+      <div id="loading"><img id="loading-poster" src="assets/poster.jpg" alt="" aria-hidden="true"><div class="loading-core"><span class="loader"></span><p>正在布置展厅</p><small id="progress">加载本地三维模型…</small><div id="slow-actions" hidden><button id="keep-waiting">继续等待</button><button id="view-still">先看图片版</button></div></div></div>
+      <div id="fallback" hidden><img id="fallback-img" loading="lazy" decoding="async" src="assets/exterior.png" alt="当前展示模式的概念预览"><div><h2>静态预览</h2><p>当前环境未能加载此三维视图，可切换其他视图或重新加载。</p><button id="retry">重新加载</button></div></div>
+      <div class="cutaway-label" id="cutaway-label" hidden>说明性剖开 · 已隐藏正面、右侧围护和顶部组件</div>
+      <div class="power-label" id="power-note" hidden>市电中断 · UPS 接管供电演示（示意 · 非工程结论）</div>
+      <div class="flow-badge" id="flow-badge" hidden>气流 / 电力流动 · 演示示意</div>
+      <div id="scenario-labels" hidden><span id="floor-upper" class="floor-label">2F <small>起居空间</small></span><span id="floor-ground" class="floor-label">1F <small>卧室 · 茶餐区</small></span><span id="floor-basement" class="floor-label basement">B1 <small>地下室</small></span><button id="room-pin" class="room-pin" aria-label="定位地下室安全屋"><i></i><span>家庭安全屋<small>B1 · 嵌入式布置</small></span></button></div>
+      <div id="scenario-note" class="scenario-note" hidden>别墅剖面示意 · 前侧围护已隐藏以展示楼层与房间位置</div>
+      <div class="viewer-bottom"><p id="interaction-hint"><span class="mouse-icon" aria-hidden="true"></span>拖动旋转 <span class="divider"></span>滚轮缩放</p><div class="tools" role="group" aria-label="视图操作"><button id="rotate" aria-pressed="false" title="自动旋转">自动旋转</button><button id="zoom-in" aria-label="放大模型" title="放大">＋</button><button id="zoom-out" aria-label="缩小模型" title="缩小">−</button><button id="reset" title="复位当前视角">复位</button></div></div>
+    </section>
+  </main><dialog id="walk"><button id="back">返回展厅 ×</button><iframe title="暖金系列私宅漫游"></iframe></dialog>
+  <footer><span>家庭安全屋 · 住宅空间探索</span><span>外观 / 顶部设备 / 休息储物</span><span>概念模型，非施工或性能依据</span></footer>
+  <script src="bundle.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

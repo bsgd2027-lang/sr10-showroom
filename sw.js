@@ -1,6 +1,6 @@
 // SR10 Digital Showroom — lightweight offline cache for same-origin static assets.
 // Bump VERSION whenever published assets change so returning visitors get the new build.
-const VERSION='29';
+const VERSION='30';
 const CACHE='sr10-showroom-'+VERSION;
 const BASE=new URL('./',self.location.href).pathname;
 const INDEX=new URL('./index.html',self.location.href).href;
